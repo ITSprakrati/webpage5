@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to CΛLC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="welcomeSection" class="section active">
+    <h1>Welcome To CΛLC</h1>
+    <button id="clickMe" class="btn primary">Click Me</button>
+  </section>
+
+  <section id="modeSection" class="section">
+    <h2>Choose CΛLC Mode</h2>
+    <div class="grid-container">
+      <div class="mode-card" id="basicModeCard">Basic Calculator</div>
+      <div class="mode-card" id="scientificModeCard">Scientific Calculator</div>
+    </div>
+  </section>
+
+  <section id="calcContainer" class="section">
+    
+    <aside class="history-panel">
+      <div class="history-head">
+        <h3>History</h3>
+        <button id="clearHistory" class="btn tiny">Clear</button>
+      </div>
+      <ul id="history" class="history-list"></ul>
+    </aside>
+
+    <main class="calc-main">
+      <div class="calc-header">
+        <div class="brand">
+          
+          <span id="activeMode" class="mode-label">Basic</span>
+        </div>
+        <button id="switchMode" class="btn">Switch Mode</button>
+      </div>
+
+      <div class="calculator calc-card" id="basicCalc">
+        <div class="screen" id="basicScreen">0</div>
+        <div class="keys-wrapper">
+          <div class="top-row">
+            <button class="btn small" id="clearBtn">C</button>
+            <button class="btn small" id="deleteBtn">Del</button>
+            <button class="btn small op">%</button>
+            <button class="btn small op">÷</button>
+          </div>
+          <div class="keys">
+            <button class="btn key">7</button><button class="btn key">8</button>
+            <button class="btn key">9</button><button class="btn op">×</button>
+            <button class="btn key">4</button><button class="btn key">5</button>
+            <button class="btn key">6</button><button class="btn op">−</button>
+            <button class="btn key">1</button><button class="btn key">2</button>
+            <button class="btn key">3</button><button class="btn op">+</button>
+            <button class="btn key">0</button><button class="btn key">.</button>
+            <button class="btn equal" id="equalsBtn">=</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calculator calc-card" id="sciCalc">
+        <div class="screen" id="sciScreen">0</div>
+        <div class="keys-wrapper">
+          <div class="sci-row">
+            <button class="btn small sci-fn" data-fn="sin">sin</button>
+            <button class="btn small sci-fn" data-fn="cos">cos</button>
+            <button class="btn small sci-fn" data-fn="tan">tan</button>
+            <button class="btn small sci-fn" data-fn="sqrt">√</button>
+            <button class="btn small sci-fn" data-fn="pow">x²</button>
+            <button class="btn small sci-fn" data-fn="pi">π</button>
+            <button class="btn small sci-fn" data-fn="e">e</button>
+          </div>
+          <div class="top-row sci-top-row">
+            <button class="btn small" id="clearBtnSci">C</button>
+            <button class="btn small" id="deleteBtnSci">Del</button>
+            <button class="btn small op">%</button>
+            <button class="btn small op">÷</button>
+          </div>
+          <div class="keys">
+            <button class="btn key">7</button><button class="btn key">8</button>
+            <button class="btn key">9</button><button class="btn op">×</button>
+            <button class="btn key">4</button><button class="btn key">5</button>
+            <button class="btn key">6</button><button class="btn op">−</button>
+            <button class="btn key">1</button><button class="btn key">2</button>
+            <button class="btn key">3</button><button class="btn op">+</button>
+            <button class="btn key">0</button><button class="btn key">.</button>
+            <button class="btn equal" id="equalsBtnSci">=</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+
+/* ===== Global Reset & Body ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f0f0f0; 
+  color: #000;
+  min-height: 100vh;
+}
+
+/* ===== WELCOME SCREEN (Mode Selection) ===== */
+.section {
+  display: none; 
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+
+.section.active {
+  display: flex; 
+  flex-direction: column; /* Default direction for Welcome/Mode pages */
+  justify-content: center;  
+  align-items: center;
+}
+
+#welcomeSection {
+  background: #f0f0f0;
+  color: #222;
+}
+#welcomeSection h1 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Vibe change for Mode Selection screen */
+#modeSection {
+  background: #1e1e1e;
+  color: #fff;
+}
+#modeSection h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;  
+    color: #fff; 
+    width: 100%;  
+    text-align: center;
+}
+
+/* Mode Cards Container */
+.grid-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Mode Card Styling */
+.mode-card {
+  padding: 2rem 4rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  min-width: 180px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+#basicModeCard { background: linear-gradient(145deg, #3a3a3a, #222); }
+#scientificModeCard { background: linear-gradient(145deg, #555555, #333333); }
+.mode-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+/* ===== CALCULATOR LAYOUT (Standard + History) ===== */
+
+#calcContainer {
+  justify-content: center;  
+  align-items: center;  
+  gap: 0;  
+  background: #1e1e1e;
+  padding: 0;  
+  color: #fff;
+}
+
+/* This rule forces the side-by-side layout on desktop */
+#calcContainer.section.active {
+  flex-direction: row;
+}
+
+/* History Panel: On left */
+.history-panel {
+  width: 250px;  
+  height: 550px; 
+  background: rgba(255, 255, 255, 0.08);  
+  color: #fff;
+  padding: 1rem;
+  border-radius: 15px 0 0 15px; 
+  text-align: left;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Calculator Main Body: On right */
+.calc-main {
+  display: flex;
+  flex-direction: column;  
+  padding: 1.5rem;
+  border-radius: 0 15px 15px 0; 
+  width: 350px; 
+  height: 550px; 
+  gap: 0.5rem;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  background: #222; 
+  transition: width 0.3s; 
+}
+
+/* Specific Calculator Card */
+.calculator {
+    display: none; 
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    gap: 0.5rem;
+}
+
+/* --- (FIX) Outlook Change --- */
+#basicCalc { background: #2a2a2a; } /* Standard dark */
+#sciCalc { background: #333; } /* Lighter grey for distinction */
+/* --- End Fix --- */
+
+
+/* Header */
+.calc-header {
+    width: 100%;
+    margin-bottom: 0.5rem;  
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Screen */
+.screen {
+  width: 100%;
+  background: #fff;
+  color: #000;
+  font-size: 2.5rem;  
+  min-height: 80px;  
+  text-align: right;
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 0.5rem;  
+  overflow-x: auto; 
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.history-list {
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+/* ===== CALCULATOR KEYS LAYOUT ===== */
+.keys-wrapper {
+    width: 100%;
+    margin-top: auto;  
+}
+
+.top-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 60px;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  
+  grid-auto-rows: 60px;
+  gap: 0.5rem;
+  width: 100%;  
+  margin: 0;  
+}
+
+.sci-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 40px; 
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+/* --- (FIX) Button Styles: Classical Grey Theme --- */
+.btn, .sci-fn {  
+  border-radius: 10px;
+  background: #555; /* Default background for numbers, C, Del */
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;  
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+  transition: background 0.2s;
+}
+.btn:hover, .sci-fn:hover { 
+  background: #6a6a6a; /* Default hover */
+}
+
+/* Operator buttons (+, -, ×, ÷, %) */
+.op { 
+  background: #444; /* Darker grey */
+}
+.op:hover { 
+  background: #555; /* Lighter on hover */
+}
+
+/* Equals button (=) */
+.equal { 
+  grid-column: span 2; 
+  background: #333; /* Darkest grey */
+}
+.equal:hover { 
+  background: #444; /* Lighter on hover */
+}
+
+/* Scientific buttons (sin, cos, etc.) */
+.sci-fn { 
+  background: #666; /* Lighter grey */
+  font-size: 0.9rem; 
+}
+.sci-fn:hover { 
+  background: #777; /* Lighter on hover */
+}
+/* --- End Fix --- */
+
+
+.btn.tiny {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    background: #444;
+}
+
+/* Dynamic Width for Scientific Mode */
+#calcContainer:has(#sciCalc[style*="display: flex"]) .calc-main {
+    width: 550px; 
+}
+
+/* ===== Responsive Design (Mobile) ===== */
+@media screen and (max-width: 800px) {
+  /* On mobile, stack them vertically again */
+  #calcContainer.section.active {
+    flex-direction: column; 
+    align-items: center;
+    padding: 1rem;
+    min-height: auto;
+  }
+  .history-panel {
+    width: 95%;
+    height: 200px; 
+    margin-bottom: 1rem; 
+    border-radius: 15px; 
+    max-height: none;  
+  }
+  .calc-main {
+    width: 95% !important; 
+    max-width: 95%;
+    height: auto;  
+    border-radius: 15px; 
+  }
+}
